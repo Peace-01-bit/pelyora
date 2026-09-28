@@ -138,3 +138,67 @@
   .product-bottom{grid-template-columns:1fr;justify-items:start}
   .product-add{width:100%}
 }
+
+/* Landing intro: keep copy in a deliberate stack with clear safe areas. */
+.cinematic-copy{display:flex;flex-direction:column;align-items:flex-start;gap:0;width:min(100%,640px);margin-top:0}
+.cinematic-kicker{margin:0 0 18px;line-height:1.5}
+.cinematic-copy h1{margin:0 0 18px;line-height:1.02;max-width:9ch}
+.cinematic-tagline{margin:0 0 24px;line-height:1.7}
+.cinematic-shop{margin-top:0}
+.cinematic-skip{margin-top:12px;min-height:38px}
+@media(max-width:760px){
+  .cinematic-intro{align-items:flex-end;padding:clamp(100px,17vh,150px) 7% max(32px,7vh)}
+  .cinematic-copy{width:100%;max-width:620px;max-height:calc(100svh - 190px);margin:0 auto;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+  .cinematic-copy::-webkit-scrollbar{display:none}
+  .cinematic-kicker{margin-bottom:13px;font-size:8px;letter-spacing:.16em}
+  .cinematic-copy h1{max-width:8ch;margin-bottom:14px;font-size:clamp(48px,9.5vw,76px);line-height:1.04}
+  .cinematic-tagline{max-width:34ch;margin-bottom:18px;font-size:13px;line-height:1.6}
+  .cinematic-shop{min-height:48px}
+  .cinematic-skip{margin-top:8px;min-height:42px}
+  .cinematic-signature,.cinematic-duration{display:none}
+  .cinematic-wordmark{top:28px;left:7%}
+}
+@media(max-width:560px){
+  .cinematic-intro{padding:100px 8% max(28px,6vh)}
+  .cinematic-copy{max-height:calc(100svh - 160px)}
+  .cinematic-copy h1{font-size:clamp(46px,11.5vw,66px);line-height:1.04}
+  .cinematic-tagline{font-size:13px;line-height:1.55}
+  .cinematic-shop{width:min(100%,290px)}
+}
+@media(max-height:600px){
+  .cinematic-intro{align-items:center;padding:76px 7% 24px}
+  .cinematic-copy{max-height:calc(100svh - 108px)}
+  .cinematic-kicker{margin-bottom:8px}
+  .cinematic-copy h1{margin-bottom:8px;font-size:clamp(40px,7vh,58px);line-height:1}
+  .cinematic-tagline{margin-bottom:10px;font-size:12px;line-height:1.4}
+  .cinematic-shop{min-height:42px;padding-block:10px}
+  .cinematic-skip{min-height:34px;margin-top:4px}
+  .cinematic-signature,.cinematic-duration{display:none}
+}
+
+/* Smaller landing typography to preserve clear separation at every viewport. */
+.cinematic-copy{width:min(100%,560px);gap:0}
+.cinematic-kicker{max-width:100%;margin:0 0 14px;font-size:8px;line-height:1.45;letter-spacing:.18em}
+.cinematic-copy h1{max-width:8ch;margin:0 0 14px;font-size:clamp(42px,5.3vw,66px);line-height:1.08;letter-spacing:-.035em}
+.cinematic-tagline{max-width:34ch;margin:0 0 18px;font-size:13px;line-height:1.55}
+.cinematic-shop{min-height:46px;padding:12px 16px;font-size:10px}
+.cinematic-skip{min-height:36px;margin-top:7px;font-size:9px;line-height:1.4}
+@media(max-width:760px){
+  .cinematic-copy{width:min(100%,500px);max-height:calc(100svh - 175px)}
+  .cinematic-kicker{margin-bottom:10px;font-size:7px;letter-spacing:.15em}
+  .cinematic-copy h1{max-width:9ch;margin-bottom:11px;font-size:clamp(38px,7vw,52px);line-height:1.08;letter-spacing:-.025em}
+  .cinematic-tagline{max-width:32ch;margin-bottom:14px;font-size:12px;line-height:1.5}
+  .cinematic-shop{min-height:44px}
+  .cinematic-skip{min-height:34px;margin-top:5px}
+}
+@media(max-width:560px){
+  .cinematic-copy{max-height:calc(100svh - 155px)}
+  .cinematic-kicker{max-width:30ch;font-size:7px;line-height:1.5}
+  .cinematic-copy h1{max-width:9ch;font-size:clamp(36px,8.8vw,46px);line-height:1.1}
+  .cinematic-tagline{max-width:30ch;font-size:11px;line-height:1.5}
+  .cinematic-shop{min-height:42px;padding:11px 15px}
+}
+@media(max-height:600px){
+  .cinematic-copy h1{font-size:clamp(34px,6vh,44px);line-height:1.05}
+  .cinematic-tagline{font-size:11px;line-height:1.4}
+}

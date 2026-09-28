@@ -94,3 +94,15 @@
   .cinematic-copy,.cinematic-intro{animation:none}
   .product-card,.product-visual,.quick-view{transition:none!important}
 }
+
+/* Keep each product bottle large and centered inside its visual card. */
+.product-visual{isolation:isolate}
+.product-visual>.bottle{z-index:1;transform:scale(1.25,1.2);transform-origin:center center;filter:drop-shadow(0 22px 16px #37221635)}
+.product-visual>.bottle .bottle-cap{width:36px;height:44px}
+.product-visual>.bottle .bottle-neck{width:29px;height:16px}
+.product-visual>.bottle .bottle-body{width:108px;height:143px;border-radius:15px 15px 23px 23px}
+.product-visual>.bottle .bottle-body span{font-size:37px}
+.product-visual>.bottle .bottle-body small{font-size:8px;letter-spacing:.22em}
+@media(max-width:1100px){.product-visual>.bottle{transform:scale(1.16,1.12)}}
+@media(max-width:760px){.product-visual>.bottle{transform:scale(1.08,1.04)}.product-visual>.bottle .bottle-body{width:100px;height:130px}}
+@media(max-width:560px){.product-visual>.bottle{transform:scale(.98,.96)}.product-visual>.bottle .bottle-cap{width:32px;height:38px}.product-visual>.bottle .bottle-neck{width:26px;height:14px}.product-visual>.bottle .bottle-body{width:88px;height:115px}}

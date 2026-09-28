@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import type { PointerEvent, FormEvent } from "react";
 import { initialProducts } from "@/app/lib/initial-products";
 import type { Perfume } from "@/app/lib/initial-products";
+import { authClient } from "@/lib/auth-client";
 
 const money = (value: number) => `₦${value.toLocaleString("en-NG")}`;
 type Bag = Record<string, number>;
@@ -14,6 +15,7 @@ function Bottle({ tone, className = "" }: { tone: string; className?: string }) 
 function BrandMark() { return <a className="wordmark" href="#home" aria-label="Pelyora home"><span className="wordmark-mark">P</span><span>PELYORA<small>SCENT, WITH SOUL</small></span></a>; }
 
 export function Storefront() {
+  const { data: session } = authClient.useSession();
   const [products, setProducts] = useState<Perfume[]>(initialProducts);
   const [filter, setFilter] = useState("all");
   const [bag, setBag] = useState<Bag>({});
@@ -56,7 +58,7 @@ export function Storefront() {
 
   return <>
     <div className="announcement"><span>Complimentary delivery on orders over ₦150,000</span><span className="announcement-note">A little luxury, delivered.</span></div>
-    <header className="site-header"><BrandMark /><button className="menu-toggle" aria-label="Open menu" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>☰</button><nav className={`main-nav ${menuOpen ? "open" : ""}`} aria-label="Main navigation"><a href="#collection" onClick={() => setMenuOpen(false)}>Shop all</a><a href="#story" onClick={() => setMenuOpen(false)}>Our story</a><a href="#signature" onClick={() => setMenuOpen(false)}>Find your scent</a></nav><div className="header-actions"><a className="icon-button" href="/account" aria-label="Your account" title="Your account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5" /><path d="M4.8 20c.6-3.4 3.2-5.3 7.2-5.3s6.6 1.9 7.2 5.3" /></svg></a><button className="cart-trigger" aria-label="Open shopping bag" onClick={() => setCartOpen(true)}>Bag <span className="cart-count">{bagCount}</span></button></div></header>
+    <header className="site-header"><BrandMark /><button className="menu-toggle" aria-label="Open menu" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>☰</button><nav className={`main-nav ${menuOpen ? "open" : ""}`} aria-label="Main navigation"><a href="#collection" onClick={() => setMenuOpen(false)}>Shop all</a><a href="#story" onClick={() => setMenuOpen(false)}>Our story</a><a href="#signature" onClick={() => setMenuOpen(false)}>Find your scent</a></nav><div className="header-actions"><a className="icon-button" href="/account" aria-label={session?.user?.name ? `${session.user.name} account` : "Your account"} title={session?.user?.name ?? "Your account"}>{session?.user?.name?.trim() ? <span className="user-initial">{session.user.name.trim().charAt(0).toUpperCase()}</span> : <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5" /><path d="M4.8 20c.6-3.4 3.2-5.3 7.2-5.3s6.6 1.9 7.2 5.3" /></svg>}</a><button className="cart-trigger" aria-label="Open shopping bag" onClick={() => setCartOpen(true)}>Bag <span className="cart-count">{bagCount}</span></button></div></header>
     <main id="home">
       <section className="hero"><div className="hero-copy"><p className="eyebrow"><span /> THE ART OF A LASTING IMPRESSION</p><h1>Some things<br />are <em>felt,</em> not seen.</h1><p className="hero-intro">Find the fragrance that feels like you. Thoughtfully chosen scents for every version of your day.</p><div className="hero-actions"><a className="button button-dark" href="#collection">Explore the collection <span>↗</span></a><a className="text-link" href="#story">Discover Pelyora <span>↓</span></a></div><div className="hero-proof"><div className="proof-avatars"><span>✦</span><span>✧</span><span>✦</span></div><p><strong>Made for your moments</strong><br />Considered scents. Unforgettable presence.</p></div></div><div className="hero-art"><div className="hero-halo" /><div className="hero-frame"><img src="/storefront/pelyora-logo.jpeg" alt="Pelyora perfume, fashion and elegance logo" /></div><div className="hero-stamp"><span>THE PELYORA<br />FRAGRANCE HOUSE</span><b>✳</b><small>EST. WITH INTENTION</small></div><div className="hero-caption">No. 01 &nbsp; / &nbsp; THE SIGNATURE EDIT</div></div></section>
       <section className="trust-strip" aria-label="Pelyora promises"><div><span>✧</span> Curated with care</div><i /><div><span>✧</span> Authentic fragrances</div><i /><div><span>✧</span> A scent for every moment</div></section>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { accountSchema, signInSchema, type AccountInput, type SignInInput } from "@/lib/schemas";
@@ -12,6 +13,7 @@ import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 
 export function AccountForm() {
+  const router = useRouter();
   const [mode, setMode] = useState<"register" | "sign-in">("register");
   const [notice, setNotice] = useState("");
   const [failed, setFailed] = useState(false);
@@ -22,7 +24,7 @@ export function AccountForm() {
     setNotice("");
     const { error } = await authClient.signUp.email({ name: values.name, email: values.email, password: values.password, phone: values.phone, country: values.country });
     if (error) { setFailed(true); setNotice(error.message ?? "Could not create your account."); return; }
-    setFailed(false); setNotice("Your Pelyora account is ready. Welcome."); registration.reset();
+    setFailed(false); registration.reset(); router.replace("/");
   }
   async function login(values: SignInInput) {
     setNotice("");

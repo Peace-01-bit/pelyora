@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Pelyora
 
-## Getting Started
+## Stack
 
-First, run the development server:
+- Next.js 16 App Router and React 19
+- Tailwind CSS 4 and local shadcn/ui components
+- Neon Serverless PostgreSQL with Prisma ORM 7 and its Neon adapter
+- Better Auth for account sessions and admin roles
+- Zod validation with React Hook Form
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Set up locally (Windows PowerShell)
+
+1. Create a Neon PostgreSQL project and copy its pooled connection string and direct connection string.
+2. Copy `.env.example` to `.env.local` and fill in `DATABASE_URL` and `DIRECT_URL`. Generate a private Better Auth secret:
+
+```powershell
+Copy-Item .env.example .env.local
+$secret = [Convert]::ToBase64String([Security.Cryptography.RandomNumberGenerator]::GetBytes(32))
+Add-Content .env.local "BETTER_AUTH_SECRET=$secret"
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+3. Install dependencies and prepare the database:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```powershell
+npm install --legacy-peer-deps
+npm run db:generate
+npm run db:migrate -- --name init
+npm run db:seed
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+4. Start the app:
 
-## Learn More
+```powershell
+npm run dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+Open <http://localhost:3000> for the shop and `/account` for account registration/sign-in.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Admin catalogue
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Register your own account at `/account`, then promote it from the app folder:
 
-## Deploy on Vercel
+```powershell
+npm run admin:promote -- your-email@example.com
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Sign in at `/admin`. Only accounts with Better Auth's `admin` role can create, edit, or delete perfumes. Catalogue data is stored in Neon and is shared by all shoppers connected to the app.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Project setup notes
+
+- `.env.local` contains secrets and is ignored by Git. Never commit Neon credentials or `BETTER_AUTH_SECRET`.
+- Prisma uses `DATABASE_URL` for pooled runtime access and `DIRECT_URL` for migrations.
+- Eight initial sample perfumes are loaded by `npm run db:seed`.
+- Cart contents remain in each shopper's browser; account and perfume records are in PostgreSQL.

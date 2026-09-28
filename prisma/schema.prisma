@@ -133,3 +133,8 @@ model OrderItem {
   @@index([orderId])
   @@index([productId])
 }
+
+model CatalogState {
+  id       String    @id @default("main")
+  seededAt DateTime?
+}

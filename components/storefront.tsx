@@ -34,7 +34,7 @@ export function Storefront() {
 
   useEffect(() => {
     try { const stored = localStorage.getItem("pelyora-bag"); if (stored) setBag(JSON.parse(stored) as Bag); } catch { localStorage.removeItem("pelyora-bag"); }
-    try { if (localStorage.getItem("pelyora-intro-seen")) setIntroOpen(false); else localStorage.setItem("pelyora-intro-seen", "1"); } catch { /* The intro remains available when browser storage is disabled. */ }
+    try { if (localStorage.getItem("pelyora-intro-seen-v2")) setIntroOpen(false); } catch { /* The intro remains available when browser storage is disabled. */ }
     let active = true;
     const refresh = async () => {
       try { const response = await fetch("/api/products", { cache: "no-store" }); if (!response.ok) return; const latest = await response.json() as Perfume[]; if (active) setProducts(latest); } catch { /* The sample catalogue remains available while Neon is configured. */ }
@@ -47,7 +47,7 @@ export function Storefront() {
   useEffect(() => { document.body.style.overflow = introOpen || Boolean(detail) || cartOpen ? "hidden" : ""; return () => { document.body.style.overflow = ""; }; }, [introOpen, detail, cartOpen]);
   useEffect(() => { const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") { setIntroOpen(false); setDetail(null); setCartOpen(false); } }; window.addEventListener("keydown", onKey); return () => window.removeEventListener("keydown", onKey); }, []);
 
-  function leaveIntro(shop = false) { if (introExiting) return; setIntroExiting(true); window.setTimeout(() => { setIntroOpen(false); setIntroExiting(false); if (shop) document.getElementById("collection")?.scrollIntoView({ behavior: "smooth" }); }, 420); }
+  function leaveIntro(shop = false) { if (introExiting) return; try { localStorage.setItem("pelyora-intro-seen-v2", "1"); } catch { /* Continue the visit even when storage is disabled. */ } setIntroExiting(true); window.setTimeout(() => { setIntroOpen(false); setIntroExiting(false); if (shop) document.getElementById("collection")?.scrollIntoView({ behavior: "smooth" }); }, 420); }
   function addToBag(product: Perfume) { setBag((current) => ({ ...current, [product.id]: (current[product.id] ?? 0) + 1 })); setToast(`${product.name} added to your bag`); }
   function changeQuantity(id: string, amount: number) { setBag((current) => { const next = (current[id] ?? 0) + amount; if (next <= 0) { const copy = { ...current }; delete copy[id]; return copy; } return { ...current, [id]: next }; }); }
   function openDetails(product: Perfume) { setDetail(product); setRotation(0); }
@@ -76,6 +76,9 @@ export function Storefront() {
     {toast && <div className="toast show" role="status" aria-live="polite">{toast}</div>}
   </>;
 }
+
+
+
 
 
 

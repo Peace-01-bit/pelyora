@@ -50,7 +50,7 @@ Then sign in at `/admin` using the same email and the password you chose during 
 
 - `.env.local` contains secrets and is ignored by Git. Never commit Neon credentials or `BETTER_AUTH_SECRET`.
 - Prisma uses `DATABASE_URL` for pooled runtime access and `DIRECT_URL` for migrations.
-- Eight initial sample perfumes are loaded by `npm run db:seed`.
+- The sample perfume catalogue is loaded by `npm run db:seed` and is initialized once on the first shop request if the database is empty. A catalogue deliberately cleared by an administrator stays empty.
 - Cart contents remain in each shopper's browser; account and perfume records are in PostgreSQL.
 
 
@@ -63,7 +63,8 @@ Then sign in at `/admin` using the same email and the password you chose during 
 
 Add these settings to `pelyora/.env.local` (the names and placeholders are in `.env.example`): `APP_URL`, `PAYSTACK_SECRET_KEY`, `RESEND_API_KEY`, and `RECEIPT_FROM_EMAIL`. Use a Paystack test secret key while developing. Configure the Paystack webhook URL as `https://<your-domain>/api/payments/webhook` after deployment. The shop's saved cart stays in the browser until Paystack checkout is successfully initialized.
 
-Before using checkout, run `npm run db:generate`, then apply the Prisma schema with `npm run db:migrate -- --name init` for a new database (or create and deploy the appropriate migration if the database already has a migration history).
+Before using the catalogue and checkout, run `npm run db:generate`, then apply the Prisma schema with `npm run db:migrate -- --name init` for a new database. For a database with existing migrations, run `npm run db:migrate -- --name catalogue_orders` to add the new catalogue-state and order tables. You may then run `npm run db:seed` to load the sample perfumes.
+
 
 
 

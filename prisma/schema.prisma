@@ -23,6 +23,7 @@ model User {
   updatedAt     DateTime  @updatedAt
   sessions      Session[]
   accounts      Account[]
+  orders        Order[]
 }
 
 model Session {
@@ -71,7 +72,7 @@ model Verification {
 }
 
 model Product {
-  id          String   @id @default(cuid())
+  id          String      @id @default(cuid())
   name        String
   type        String
   gender      String
@@ -84,10 +85,51 @@ model Product {
   heart       String
   base        String
   wear        String
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  orderItems  OrderItem[]
 
   @@index([gender])
   @@index([updatedAt])
 }
 
+model Order {
+  id                String      @id @default(cuid())
+  reference         String      @unique
+  status            String      @default("PENDING")
+  customerName      String
+  email             String
+  phone             String
+  address           String
+  city              String
+  country           String
+  currency          String      @default("NGN")
+  totalNaira        Int
+  amountKobo        BigInt
+  paidAt            DateTime?
+  receiptClaimedAt  DateTime?
+  receiptSentAt     DateTime?
+  createdAt         DateTime    @default(now())
+  updatedAt         DateTime    @updatedAt
+  userId            String?
+  user              User?       @relation(fields: [userId], references: [id], onDelete: SetNull)
+  items             OrderItem[]
+
+  @@index([email, createdAt])
+  @@index([status, createdAt])
+}
+
+model OrderItem {
+  id             String   @id @default(cuid())
+  orderId        String
+  productId      String?
+  productName    String
+  productSize    Int
+  unitPriceNaira Int
+  quantity       Int
+  order           Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product         Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+
+  @@index([orderId])
+  @@index([productId])
+}

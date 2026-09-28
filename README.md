@@ -38,13 +38,13 @@ Open <http://localhost:3000> for the shop and `/account` for account registratio
 
 ## Admin catalogue
 
-Register your own account at `/account`, then promote it from the app folder:
+Create `.env.local` in the `pelyora` app folder with your Neon `DATABASE_URL`, then register your account at `/account`. From the outer `PELYORA` folder, promote that exact registered email:
 
 ```powershell
 npm run admin:promote -- your-email@example.com
 ```
 
-Sign in at `/admin`. Only accounts with Better Auth's `admin` role can create, edit, or delete perfumes. Catalogue data is stored in Neon and is shared by all shoppers connected to the app.
+Then sign in at `/admin` using the same email and the password you chose during registration. Only accounts with Better Auth's `admin` role can create, edit, or delete perfumes. Catalogue data is stored in Neon and is shared by all shoppers connected to the app.
 
 ## Project setup notes
 
@@ -52,3 +52,4 @@ Sign in at `/admin`. Only accounts with Better Auth's `admin` role can create, e
 - Prisma uses `DATABASE_URL` for pooled runtime access and `DIRECT_URL` for migrations.
 - Eight initial sample perfumes are loaded by `npm run db:seed`.
 - Cart contents remain in each shopper's browser; account and perfume records are in PostgreSQL.
+

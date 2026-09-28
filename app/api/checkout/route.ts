@@ -39,7 +39,7 @@ export async function POST(request: Request) {
       country: customer.country,
       currency: "NGN",
       totalNaira,
-      amountKobo: BigInt(totalNaira) * 100n,
+      amountKobo: BigInt(totalNaira) * BigInt(100),
       userId: session?.user.email.toLowerCase() === email ? session.user.id : undefined,
       items: { create: items.map((item) => {
         const product = productMap.get(item.productId)!;
@@ -76,3 +76,4 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "We could not connect to Paystack. Please try again." }, { status: 502 });
   }
 }
+

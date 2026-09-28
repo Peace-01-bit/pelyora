@@ -33,6 +33,7 @@ export function CheckoutConfirmation() {
       const body: unknown = await response.json();
       const parsed = responseSchema.safeParse(body);
       if (!response.ok || !parsed.success) throw new Error(parsed.success ? parsed.data.error ?? "Payment verification failed." : "Payment verification failed.");
+      if (parsed.data.status === "PAID") localStorage.removeItem("pelyora-bag");
       setResult(parsed.data);
     } catch (cause) { setError(cause instanceof Error ? cause.message : "We couldn't verify your payment just yet."); }
     finally { setChecking(false); }
@@ -50,3 +51,4 @@ export function CheckoutConfirmation() {
     </CardContent></Card>
   </main>;
 }
+

@@ -18,6 +18,7 @@ export function Storefront() {
   const [filter, setFilter] = useState("all");
   const [bag, setBag] = useState<Bag>({});
   const [introOpen, setIntroOpen] = useState(true);
+  const [introExiting, setIntroExiting] = useState(false);
   const [detail, setDetail] = useState<Perfume | null>(null);
   const [cartOpen, setCartOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -46,7 +47,8 @@ export function Storefront() {
   useEffect(() => { document.body.style.overflow = introOpen || Boolean(detail) || cartOpen ? "hidden" : ""; return () => { document.body.style.overflow = ""; }; }, [introOpen, detail, cartOpen]);
   useEffect(() => { const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") { setIntroOpen(false); setDetail(null); setCartOpen(false); } }; window.addEventListener("keydown", onKey); return () => window.removeEventListener("keydown", onKey); }, []);
 
-  function leaveIntro(shop = false) { setIntroOpen(false); if (shop) window.setTimeout(() => document.getElementById("collection")?.scrollIntoView({ behavior: "smooth" }), 120); }\n  function addToBag(product: Perfume) { setBag((current) => ({ ...current, [product.id]: (current[product.id] ?? 0) + 1 })); setToast(`${product.name} added to your bag`); }
+  function leaveIntro(shop = false) { if (introExiting) return; setIntroExiting(true); window.setTimeout(() => { setIntroOpen(false); setIntroExiting(false); if (shop) document.getElementById("collection")?.scrollIntoView({ behavior: "smooth" }); }, 420); }
+  function addToBag(product: Perfume) { setBag((current) => ({ ...current, [product.id]: (current[product.id] ?? 0) + 1 })); setToast(`${product.name} added to your bag`); }
   function changeQuantity(id: string, amount: number) { setBag((current) => { const next = (current[id] ?? 0) + amount; if (next <= 0) { const copy = { ...current }; delete copy[id]; return copy; } return { ...current, [id]: next }; }); }
   function openDetails(product: Perfume) { setDetail(product); setRotation(0); }
   function moveBottle(event: PointerEvent<HTMLDivElement>) { if (pointer === null) return; setRotation((value) => Math.max(-32, Math.min(32, value + (event.clientX - pointer) * .65))); setPointer(event.clientX); }
@@ -65,7 +67,7 @@ export function Storefront() {
     </main>
     <footer className="site-footer"><BrandMark /><span>© 2026 Pelyora. Crafted to leave a lasting impression.</span><div><a href="#collection">Fragrances</a><a href="#story">Our story</a><a href="/account">Create an account</a><a className="admin-trigger" href="/admin" title="Administrator sign in">Admin</a></div></footer>
 
-    {introOpen && <section className="cinematic-intro" role="dialog" aria-modal="true" aria-labelledby="intro-title"><video className="cinematic-video" autoPlay muted loop playsInline preload="auto" poster="/storefront/pelyora-intro-poster.jpg" aria-hidden="true"><source src="/storefront/pelyora-intro.mp4" type="video/mp4" /></video><div className="cinematic-shade" /><div className="cinematic-grain" /><a className="cinematic-wordmark" href="#home" aria-label="Pelyora home"><span className="wordmark-mark">P</span><span>PELYORA<small>SCENT, WITH SOUL</small></span></a><div className="cinematic-copy"><p className="cinematic-kicker"><span /> THE PELYORA FRAGRANCE HOUSE</p><h1 id="intro-title">A scent is a story<br />you <em>carry.</em></h1><p className="cinematic-tagline">Find the fragrance that feels like you.<br />Crafted to leave a lasting impression.</p><button className="cinematic-shop" onClick={() => leaveIntro(true)}>Shop now <span>↗</span></button><button className="cinematic-skip" onClick={() => leaveIntro()}>Skip intro <span>↓</span></button></div><div className="cinematic-signature">SCENT · WITH SOUL <i /> 01 / 01</div><span className="cinematic-duration">A MOMENT, BY PELYORA</span></section>}
+    {introOpen && <section className={`cinematic-intro ${introExiting ? "cinematic-intro-exiting" : ""}`} role="dialog" aria-modal="true" aria-labelledby="intro-title"><video className="cinematic-video" autoPlay muted loop playsInline preload="metadata" poster="/storefront/pelyora-intro-poster.png" onTimeUpdate={(event) => { if (event.currentTarget.currentTime >= 6) event.currentTarget.currentTime = 0; }} aria-hidden="true"><source src="https://videos.pexels.com/video-files/33233537/14160348_3840_2160_25fps.mp4" type="video/mp4" /></video><div className="cinematic-shade" /><div className="cinematic-grain" /><a className="cinematic-wordmark" href="#home" aria-label="Pelyora home"><span className="wordmark-mark">P</span><span>PELYORA<small>SCENT, WITH SOUL</small></span></a><div className="cinematic-copy"><p className="cinematic-kicker"><span /> THE PELYORA FRAGRANCE HOUSE</p><h1 id="intro-title">A scent is a story<br />you <em>carry.</em></h1><p className="cinematic-tagline">Find the fragrance that feels like you.<br />Crafted to leave a lasting impression.</p><button className="cinematic-shop" onClick={() => leaveIntro(true)}>Shop now <span>↗</span></button><button className="cinematic-skip" onClick={() => leaveIntro()}>Skip intro <span>↓</span></button></div><div className="cinematic-signature">SCENT · WITH SOUL <i /> 01 / 01</div><span className="cinematic-duration">A MOMENT, BY PELYORA</span></section>}
 
     {detail && <div className="overlay open" role="dialog" aria-modal="true" aria-labelledby="details-title" onClick={() => setDetail(null)}><div className="details-card" onClick={(event) => event.stopPropagation()}><button className="modal-close" aria-label="Close details" onClick={() => setDetail(null)}>×</button><div className="details-visual" onPointerDown={(event) => setPointer(event.clientX)} onPointerMove={moveBottle} onPointerUp={() => setPointer(null)} onPointerCancel={() => setPointer(null)}><span className="details-product-no">PELYORA · {detail.size} ML</span><Bottle tone={detail.tone} className="details-bottle" /><style>{`.details-bottle{transform:scale(1.45) rotateY(${rotation}deg)}`}</style><span className="rotate-hint">↻ &nbsp; DRAG TO TURN</span></div><div className="details-content"><p className="eyebrow">THE FRAGRANCE NOTES</p><h2 id="details-title">{detail.name}</h2><p>{detail.description}</p><div className="note-list"><div><span>TOP NOTES</span><p>{detail.top}</p></div><div><span>HEART NOTES</span><p>{detail.heart}</p></div><div><span>BASE NOTES</span><p>{detail.base}</p></div></div><div className="wear-note"><span>BEST WORN</span><p>{detail.wear}</p></div><div className="details-buy"><strong>{money(detail.price)}</strong><button className="button button-dark" onClick={() => addToBag(detail)}>Add to bag <span>↗</span></button></div></div></div></div>}
 
@@ -74,4 +76,8 @@ export function Storefront() {
     {toast && <div className="toast show" role="status" aria-live="polite">{toast}</div>}
   </>;
 }
+
+
+
+
 

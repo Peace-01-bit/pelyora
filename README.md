@@ -53,3 +53,15 @@ Then sign in at `/admin` using the same email and the password you chose during 
 - Eight initial sample perfumes are loaded by `npm run db:seed`.
 - Cart contents remain in each shopper's browser; account and perfume records are in PostgreSQL.
 
+
+## Cinematic landing and online checkout
+
+- A first-visit, muted looping Pelyora intro opens before the shop and can be skipped or entered with **Shop now**. The opening six seconds of a [Pexels fragrance clip](https://www.pexels.com/video/elegant-perfume-bottling-with-mist-effect-33233537/) by Mihaela Claudia Puscas are looped beneath the Pelyora title and gold overlay; the generated local poster remains visible if video autoplay is unavailable. The clip is hosted by Pexels, so playback requires internet access. See the [Pexels license](https://www.pexels.com/license/).
+- The bag continues to checkout where customers enter their contact and delivery details. The server creates a pending order using current database prices and redirects to Paystack's hosted checkout.
+- The return page verifies the transaction server-side against its order reference, expected amount, and currency before marking it paid. A signed `/api/payments/webhook` endpoint also reconciles successful transactions if the customer closes the return page.
+- Paid orders send an email receipt through Resend when `RESEND_API_KEY` and a verified `RECEIPT_FROM_EMAIL` are configured. Payment confirmation does not depend on email delivery.
+
+Add these settings to `pelyora/.env.local` (the names and placeholders are in `.env.example`): `APP_URL`, `PAYSTACK_SECRET_KEY`, `RESEND_API_KEY`, and `RECEIPT_FROM_EMAIL`. Use a Paystack test secret key while developing. Configure the Paystack webhook URL as `https://<your-domain>/api/payments/webhook` after deployment. The shop's saved cart stays in the browser until Paystack checkout is successfully initialized.
+
+Before using checkout, run `npm run db:generate`, then apply the Prisma schema with `npm run db:migrate -- --name init` for a new database (or create and deploy the appropriate migration if the database already has a migration history).
+

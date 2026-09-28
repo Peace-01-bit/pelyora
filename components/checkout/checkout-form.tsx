@@ -40,7 +40,7 @@ export function CheckoutForm() {
     void fetch("/api/products", { cache: "no-store" })
       .then(async (response) => { if (!response.ok) throw new Error("We could not load current perfume prices."); return response.json() as Promise<Perfume[]>; })
       .then((catalogue) => { if (active) setProducts(catalogue); })
-      .catch(() => { if (active) setNotice("We could not load your bag. Please return to the shop and try again."); })
+      .catch(() => { if (active) setNotice("We could not confirm current perfume prices. Your bag is still saved; please try again shortly."); })
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
   }, []);
@@ -80,7 +80,7 @@ export function CheckoutForm() {
         <div><Label htmlFor="checkout-country">Country</Label><Input id="checkout-country" autoComplete="country-name" {...form.register("country")} />{fieldError("country") && <p className="mt-1 text-xs text-red-700">{fieldError("country")}</p>}</div>
       </form></CardContent></Card>
       <Card><CardHeader><CardTitle>Your order</CardTitle><CardDescription>Prices are confirmed from the live catalogue before payment.</CardDescription></CardHeader><CardContent>
-        {loading ? <p className="text-sm text-[#75685d]">Loading your bag…</p> : !items.length ? <div className="space-y-4"><p className="text-sm text-[#75685d]">Your bag is empty.</p><Button variant="outline" asChild><a href="/#collection">Explore perfumes</a></Button></div> : <>
+        {loading ? <p className="text-sm text-[#75685d]">Loading your bag…</p> : notice && !products.length ? <div className="space-y-4"><p role="status" className="text-sm text-red-700">{notice}</p><Button variant="outline" asChild><a href="/#collection">Return to perfumes</a></Button></div> : !items.length ? <div className="space-y-4"><p className="text-sm text-[#75685d]">Your bag is empty.</p><Button variant="outline" asChild><a href="/#collection">Explore perfumes</a></Button></div> : <>
           <ul className="divide-y divide-[#eee4d9]">{items.map(({ product, quantity }) => <li key={product.id} className="flex justify-between gap-4 py-3 text-sm"><span><strong className="font-medium">{product.name}</strong><span className="block text-xs text-[#75685d]">{product.size} ml · Quantity {quantity}</span></span><span className="whitespace-nowrap">{money(product.price * quantity)}</span></li>)}</ul>
           <div className="mt-4 flex justify-between border-t border-[#e7ddd1] pt-4 text-sm"><span>Order total</span><strong className="text-base">{money(total)}</strong></div><p className="mt-2 text-xs leading-5 text-[#75685d]">Delivery will be arranged after checkout. Your final amount is verified securely with Paystack.</p>
           <Button form="checkout-form" type="submit" className="mt-5 w-full" disabled={submitting || loading}>{submitting ? "Connecting to Paystack…" : "Continue to secure payment"}</Button>

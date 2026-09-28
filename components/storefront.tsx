@@ -41,8 +41,12 @@ export function Storefront() {
     const refresh = async () => {
       try { const response = await fetch("/api/products", { cache: "no-store" }); if (!response.ok) return; const latest = await response.json() as Perfume[]; if (active) setProducts(latest); } catch { /* The sample catalogue remains available while Neon is configured. */ }
     };
-    void refresh(); const interval = window.setInterval(refresh, 30_000);
-    return () => { active = false; window.clearInterval(interval); };
+    const refreshWhenVisible = () => { if (document.visibilityState === "visible") void refresh(); };
+    void refresh();
+    window.addEventListener("focus", refreshWhenVisible);
+    document.addEventListener("visibilitychange", refreshWhenVisible);
+    const interval = window.setInterval(refresh, 5_000);
+    return () => { active = false; window.clearInterval(interval); window.removeEventListener("focus", refreshWhenVisible); document.removeEventListener("visibilitychange", refreshWhenVisible); };
   }, []);
   useEffect(() => { localStorage.setItem("pelyora-bag", JSON.stringify(bag)); }, [bag]);
   useEffect(() => { if (!toast) return; const timeout = window.setTimeout(() => setToast(""), 2400); return () => window.clearTimeout(timeout); }, [toast]);

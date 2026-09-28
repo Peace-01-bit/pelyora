@@ -1,7 +1,7 @@
 import { PrismaNeon } from "@prisma/adapter-neon";
-import { PrismaClient } from "@/app/generated/prisma/client";
+import { PrismaClient } from "@/app/generated/prisma-v2/client";
 
-const globalForPrisma = globalThis as unknown as { pelyoraPrisma?: PrismaClient };
+const globalForPrisma = globalThis as unknown as { pelyoraPrismaV2?: PrismaClient };
 
 function createPrismaClient() {
   const connectionString = process.env.DATABASE_URL;
@@ -10,6 +10,6 @@ function createPrismaClient() {
   return new PrismaClient({ adapter });
 }
 
-export const prisma = globalForPrisma.pelyoraPrisma ?? createPrismaClient();
+export const prisma = globalForPrisma.pelyoraPrismaV2 ?? createPrismaClient();
 
-if (process.env.NODE_ENV !== "production") globalForPrisma.pelyoraPrisma = prisma;
+if (process.env.NODE_ENV !== "production") globalForPrisma.pelyoraPrismaV2 = prisma;

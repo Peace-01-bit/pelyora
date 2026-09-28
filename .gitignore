@@ -46,3 +46,4 @@ next-env.d.ts
 /.npm-cache/
 # generated Prisma client
 /app/generated/prisma/
+/app/generated/prisma-v2/

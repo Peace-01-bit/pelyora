@@ -2,7 +2,7 @@ import { config } from "dotenv";
 config({ path: ".env.local" });
 
 import { PrismaNeon } from "@prisma/adapter-neon";
-import { PrismaClient } from "../app/generated/prisma/client";
+import { PrismaClient } from "../app/generated/prisma-v2/client";
 
 const email = process.argv[2]?.trim().toLowerCase();
 if (!email) throw new Error("Usage: npm run admin:promote -- admin@example.com");

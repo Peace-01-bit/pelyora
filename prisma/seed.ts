@@ -1,5 +1,5 @@
 import { PrismaNeon } from "@prisma/adapter-neon";
-import { PrismaClient } from "../app/generated/prisma/client";
+import { PrismaClient } from "../app/generated/prisma-v2/client";
 import { initialProducts } from "../app/lib/initial-products";
 
 const connectionString = process.env.DATABASE_URL;

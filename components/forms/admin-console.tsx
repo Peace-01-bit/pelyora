@@ -13,6 +13,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { AdminOrders } from "@/components/forms/admin-orders";
 
 type Product = ProductInput & { id: string };
 const blankProduct = { name: "", type: "", gender: "unisex" as const, tag: "NEW ARRIVAL", size: 50, price: 0, tone: "amber" as const, description: "", top: "", heart: "", base: "", wear: "" };
@@ -74,6 +75,7 @@ export function AdminConsole() {
   return <main className="mx-auto min-h-screen max-w-6xl px-5 py-9 sm:px-8">
     <header className="mb-8 flex items-center justify-between border-b border-[#e7ddd1] pb-5"><a href="/" className="flex items-center gap-3 text-xs tracking-[.22em] text-[#795c3c]"><span className="grid size-9 place-items-center border border-[#bd9560] font-serif text-xl italic">P</span> PELYORA</a><Button variant="outline" size="sm" onClick={() => authClient.signOut()}><LogOut className="size-4" /> Sign out</Button></header>
     <div className="mb-7"><p className="text-[10px] font-semibold tracking-[.22em] text-[#98764f]">CATALOGUE CONTROL</p><h1 className="mt-2 font-serif text-4xl font-medium">Manage perfumes</h1><p className="mt-2 max-w-2xl text-sm leading-6 text-[#75685d]">Catalogue changes are saved in Neon and appear for every shopper using this app.</p></div>
+    <AdminOrders />
     <Card className="mb-8"><CardHeader><CardTitle>{editingId ? "Update a perfume" : "Add a perfume"}</CardTitle><CardDescription>Maintain the same scent details, size, and price shoppers see in the store.</CardDescription></CardHeader><CardContent><form className="grid gap-4 md:grid-cols-2" onSubmit={form.handleSubmit(saveProduct)}>
       <div><Label htmlFor="p-name">Perfume name</Label><Input id="p-name" {...form.register("name")} />{fieldError("name") && <p className="mt-1 text-xs text-red-700">{fieldError("name")}</p>}</div>
       <div><Label htmlFor="p-type">Fragrance family</Label><Input id="p-type" {...form.register("type")} />{fieldError("type") && <p className="mt-1 text-xs text-red-700">{fieldError("type")}</p>}</div>
